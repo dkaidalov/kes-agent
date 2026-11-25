@@ -14,10 +14,14 @@ import Cardano.KESAgent.KES.Crypto
 import Cardano.KESAgent.Protocols.VersionedProtocol
 
 import Cardano.Crypto.DSIGN.Ed25519
+#if defined(PQ_KES_MLDSA44) || defined(PQ_DSIGN_MLDSA44)
 import Cardano.Crypto.DSIGN.MLDSA44 (MLDSA44DSIGN)
+#endif
 import Cardano.Crypto.Hash.Blake2b
 import Cardano.Crypto.KES.CompactSum
+#if defined(PQ_KES_MLDSA44)
 import Cardano.Crypto.KES.HashedSingle (HashedCompactSum6KES)
+#endif
 import Cardano.Crypto.KES.Mock
 import Cardano.Crypto.KES.Single
 import Cardano.Crypto.KES.Sum
